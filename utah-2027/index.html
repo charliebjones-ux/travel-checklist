@@ -1,0 +1,243 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
+<title>Grampy Utah 2027</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Shared trip checklist for a January 2027 Utah desert trip in a truck camper. One tab holds the to-do list before departure, the other a packing list by category. People tick items, add items and categories, assign a person or due date, and see each other's changes live. Map-paper look with a red rock header.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf6,#191512);--card:light-dark(#fff,#221d19);--ink:light-dark(#241f1a,#f1e9df);--soft:light-dark(#6b6055,#b3a596);
+--line:light-dark(#e2d9ca,#3a322b);--rock:light-dark(#b23f1e,#f08a5f);--onrock:light-dark(#fff,#241009);--water:light-dark(#1c6690,#7cc3e8);--ok:light-dark(#2f6b3a,#8fd09a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Bitter,Georgia,serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;min-height:44px}
+:focus-visible{outline:3px solid var(--water);outline-offset:2px;border-radius:4px}
+.in{max-width:1080px;margin-inline:auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.scene{position:relative;background:#f3b27c;overflow:hidden;color:#2b1208}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%}
+.scene .in{position:relative;padding-top:20px;padding-bottom:clamp(136px,19vw,205px)}
+h1{font-size:clamp(30px,7vw,46px);line-height:1.05;font-weight:800;margin:0 0 10px}
+.lead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-weight:600}
+.lead label{display:flex;gap:8px;align-items:center}
+.lead input,.lead select{background:#fff6ea;color:#2b1208;color-scheme:light;border:1px solid #2b120855;border-radius:6px;min-height:44px;padding:4px 10px;font-size:16px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;z-index:6;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:10px}
+.tabs button{border:1.5px solid var(--line);border-radius:8px;padding:8px 12px;text-align:left;font-weight:600;background:var(--card)}
+.tabs button[aria-selected=true]{background:var(--rock);border-color:var(--rock);color:var(--onrock)}
+.tabs span{float:right;font:600 15px 'IBM Plex Mono',monospace}
+.meter{height:5px;border-radius:3px;background:var(--line);margin-top:10px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.tools{display:flex;gap:8px;padding-block:10px;align-items:center}
+.tools input{flex:1 1 90px;width:90px}
+.tools input,.tools select,.sheet input,.sheet select,.sheet textarea,.add input{background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 10px;font-size:16px}
+.tools select{max-width:132px}
+.tools button{border:1px solid var(--line);border-radius:8px;padding:0 12px;white-space:nowrap}
+.tools button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#msg{font-size:14px;color:var(--soft);padding-block:10px 0;min-height:32px}
+#msg.bad{color:var(--rock);font-weight:600}
+#lists{columns:2 440px;column-gap:28px;padding-block:6px 20px}
+section{break-inside:avoid;margin-bottom:22px}
+.gh{display:flex;align-items:center;border-bottom:2px solid var(--rock)}
+.gh .fold{flex:1;display:flex;align-items:baseline;gap:10px;text-align:left;padding:8px 0;font-weight:800;font-size:19px}
+.gh .fold span:last-child{font:400 15px 'IBM Plex Mono',monospace;color:var(--soft)}
+.gh.full .fold span:last-child{color:var(--ok);font-weight:600}
+.more{width:44px;color:var(--soft);font-size:20px;letter-spacing:1px;flex:none}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;border-bottom:1px solid var(--line)}
+.tick{flex:1;display:flex;gap:12px;align-items:flex-start;text-align:left;padding:10px 0;min-height:48px}
+.box{flex:none;width:24px;height:24px;border:2px solid var(--soft);border-radius:5px;display:grid;place-items:center}
+.box svg{width:16px;height:16px;visibility:hidden}
+.tick[aria-checked=true] .box{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.tick[aria-checked=true] .box svg{visibility:visible}
+.tick[aria-checked=true] .t{color:var(--soft);text-decoration:line-through}
+.t,.m{display:block;overflow-wrap:anywhere}
+.m{font-size:14px;color:var(--soft);margin-top:2px}
+.m b{font-weight:600;color:var(--water)}.m .late{color:var(--rock);font-weight:600}
+.add{display:flex;gap:8px;padding-top:8px}.add input{flex:1}
+.add button,.solid{background:var(--rock);color:var(--onrock);border-radius:8px;padding:0 16px;font-weight:600}
+.end{border-top:1px solid var(--line);padding-block:18px 40px;display:flex;flex-wrap:wrap;gap:10px}
+.end button,.plain{border:1px solid var(--line);border-radius:8px;padding:0 14px}
+.sheet{border:0;border-radius:14px;padding:20px;width:min(460px,calc(100vw - 24px));background:var(--card);color:var(--ink);max-height:86vh;overflow:auto}
+.sheet::backdrop{background:#0008}
+.sheet h2{font-size:20px;margin:0 0 12px}
+.sheet label{display:block;font-size:14px;color:var(--soft);margin-bottom:12px}
+.sheet label>*{display:block;width:100%;margin-top:4px;color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}.acts .del{margin-left:auto;color:var(--rock);padding:0 8px}
+#toast{position:fixed;left:50%;translate:-50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);border-radius:10px;padding:4px 8px 4px 16px;display:flex;gap:8px;align-items:center;z-index:9;max-width:calc(100vw - 32px)}
+#toast button{font-weight:800;padding:0 12px}
+.gate{padding-block:40px 60px;max-width:560px}
+.gate a{display:inline-flex;align-items:center;min-height:48px;text-decoration:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="scene">
+<svg viewBox="0 0 900 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7c58f"/><stop offset="1" stop-color="#fbe3c2"/></linearGradient>
+<linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c65a30"/><stop offset="1" stop-color="#a8441f"/></linearGradient></defs>
+<rect width="900" height="300" fill="url(#sky)"/>
+<path d="M0 214h70l12-22h118l10 16h90l16-30h96l12 24h120l14-18h110l12 24h220v60H0z" fill="#e9a273"/>
+<path d="M560 236l16-62 8-4 4-34h64l5 32 10 6 14 62zM690 236l8-44h26l8 44z" fill="#d2703f"/>
+<path d="M625 136h27l5 32 10 6 14 62h-44l-8-60z" fill="#b2502a"/>
+<path d="M0 236l60-6 40-26h90l26 22 90 8v20H0z" fill="#d97d4b"/>
+<path d="M0 240q200-14 460-6t440-4v70H0z" fill="url(#gr)"/>
+<path d="M0 266q240-16 470-6t430-8M0 284q260-12 480-4t420-6" fill="none" stroke="#8a3415" stroke-width="1.5" opacity=".5"/>
+<g transform="translate(330 176)">
+<ellipse cx="102" cy="82" rx="104" ry="6" fill="#7a2c10" opacity=".55"/>
+<path d="M14 44h80V28q2-6 9-6h30q7 0 11 6l10 16 32 4q8 2 8 9v14H14z" fill="#4d5157"/>
+<path d="M14 60h180v11H14z" fill="#3b3e43"/>
+<path d="M100 44V31q0-4 4-4h12v17zM120 44V27h11q5 0 8 4l8 13z" fill="#bfe0ea"/>
+<path d="M8 6h118v14H96v30H8z" fill="#201f21"/><path d="M6 1h122v6H6z" fill="#e9e6df"/>
+<path d="M12 12h15v36H12z" fill="#3a393c"/><path d="M66 24h22v14H66zM34 24h14v3H34zM34 30h14v3H34z" fill="#6d7a80"/>
+<path d="M10 52h5v10h-5z" fill="#d8342a"/><path d="M188 52h6v6h-6z" fill="#ffe9a8"/>
+<g fill="#1c1b1c"><circle cx="50" cy="72" r="13"/><circle cx="162" cy="72" r="13"/></g><g fill="#a7a9ab"><circle cx="50" cy="72" r="6"/><circle cx="162" cy="72" r="6"/></g></g>
+<g transform="translate(556 226)"><path d="M2 32l1-17q1-7 7-8l2-6 8 1 6 5-1 4-7 1 2 20h-4l-2-9-4 9z" fill="#b4552a"/><path d="M36 32l1-15 26-3 5-10 9-1 7 5-1 4-8 1-4 9 1 10h-4l-2-9-18 1-3 8h-5z" fill="#4a3228"/></g>
+</svg>
+<div class="in"><h1>Grampy goes to Utah</h1>
+<div class="lead" id="lead" hidden><label>Leaving <input type="date" id="leave"></label><span id="days"></span><label>You are <select id="me"></select></label></div></div>
+</header>
+
+<main id="app" hidden>
+<div class="bar"><div class="in">
+<div class="tabs" role="tablist"><button role="tab" id="tab-todo" data-tab="todo">Before we go <span></span></button><button role="tab" id="tab-pack" data-tab="pack">Pack <span></span></button></div>
+<div class="meter"><i id="fill"></i></div>
+<div class="tools"><input type="search" id="q" placeholder="Search" aria-label="Search items"><button id="left" aria-pressed="false">Left only</button><select id="whose" aria-label="Whose items"></select></div>
+</div></div>
+<div class="in"><div id="msg" role="status">Opening the list…</div><div id="lists"></div>
+<form class="add" id="newgroup" style="margin-bottom:22px"><input id="gname" placeholder="New category" aria-label="New category name" autocomplete="off"><button>Add category</button></form>
+<div class="end"><button id="uncheck">Untick this tab</button><button id="dropsug">Remove unticked suggestions</button></div></div>
+</main>
+
+<div class="in gate" id="gate" hidden><p>This is the source page. The working list, with everyone's ticks and additions, lives here:</p><p><a class="solid" id="live" href="#">Open the live list</a></p><p>You need to be invited to it, and signed in to Claude.</p></div>
+
+<dialog class="sheet" id="sheet"><form method="dialog" id="sf"><h2 id="sh"></h2><label>Name<input id="s-t" autocomplete="off"></label>
+<div id="s-item"><label>Category<select id="s-g"></select></label><div class="two"><label>Who<select id="s-who"></select></label><label>Due<input type="date" id="s-due"></label></div><label>Note<textarea id="s-note" rows="3"></textarea></label></div>
+<div class="acts"><button class="solid" value="save">Save</button><button class="plain" type="button" id="s-cancel">Cancel</button><button class="del" type="button" id="s-del">Delete</button></div></form></dialog>
+<div id="toast" hidden><span></span><button>Undo</button></div>
+
+<script>
+{
+const LIVE='https://claude.ai/artifact/Q7vEvFx2Qa6DDdB9PfWdpo';
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const keep={get(k){try{return localStorage.getItem('gu27-'+k)}catch{return null}},set(k,v){try{localStorage.setItem('gu27-'+k,v)}catch{}}};
+let db=null,groups=new Map,items=new Map,trip={},ready={g:false,i:false},readonly=false,owner=false;
+let tab=keep.get('tab')==='pack'?'pack':'todo',leftOnly=false,whose='',me='',picked='';
+const folded=new Set((keep.get('fold')||'').split(',').filter(Boolean));
+const people=()=>Array.isArray(trip.people)&&trip.people.length?trip.people.map(String):['Me','Partner'];
+const today=()=>{const d=new Date;return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const day=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const nid=()=>'z'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const say=(t,bad)=>{$('msg').textContent=t;$('msg').className=bad?'bad':''};
+
+/* One write at a time per document; edits made while one is in flight are merged into the next. */
+const q=new Map;let busy=0;
+function write(path,op,data){
+  if(readonly){say('You can look but not change this list. Ask the list’s owner to make you an Editor under Share.',true);return Promise.resolve(false)}
+  const last=q.get(path)||Promise.resolve();busy++;say('Saving…');
+  const run=last.then(async()=>{for(let n=0;;n++)try{const r=db.doc(path);await(op==='delete'?r.delete():r[op](data));return true}catch(e){
+      if((e.code==='unavailable'||e.code==='resource_exhausted')&&n<3){await new Promise(r=>setTimeout(r,500*2**n+Math.random()*400));continue}throw e}})
+   .then(()=>{if(!--busy)say('Saved. Everyone with access sees this.');return true},e=>{busy--;
+      say(e.code==='invalid_argument'?'That change was refused. Either someone just deleted the item, or you need Editor access under Share.':'Not saved. Check your signal and try again.',true);return false});
+  q.set(path,run);return run}
+async function many(list){for(let i=0;i<list.length;i+=5)await Promise.all(list.slice(i,i+5).map(a=>write(...a)))}
+
+let undo=null,tt;
+function toast(text,fn){undo=fn;$('toast').hidden=false;$('toast').firstElementChild.textContent=text;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,8000)}
+$('toast').lastElementChild.onclick=()=>{$('toast').hidden=true;undo&&undo();undo=null};
+const bare=({id,...d})=>d;
+function removeItems(list,text){many(list.map(i=>['items/'+i.id,'delete']));toast(text,()=>many(list.map(i=>['items/'+i.id,'set',bare(i)])))}
+
+/* Rows and sections are kept and patched, so a change from the other person never disturbs what you are typing. */
+const secs=new Map,rows=new Map;
+const TICK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>';
+function makeSec(id){
+  const s=el('section'),h=el('div','gh'),f=el('button','fold'),m=el('button','more','•••'),ul=el('ul'),fm=el('form','add'),inp=el('input'),b=el('button','','Add');
+  f.append(el('span'),el('span'));f.onclick=()=>{folded.has(id)?folded.delete(id):folded.add(id);keep.set('fold',[...folded].join());draw()};
+  m.setAttribute('aria-label','Edit category');m.onclick=()=>openSheet('g',id);h.append(f,m);
+  inp.placeholder='Add an item';inp.autocomplete='off';inp.id='add-'+id;inp.setAttribute('aria-label','Add an item');
+  fm.onsubmit=e=>{e.preventDefault();const t=inp.value.trim();if(!t)return;inp.value='';write('items/'+nid(),'set',{g:id,t}).then(ok=>{if(!ok&&!inp.value)inp.value=t});inp.focus()};
+  fm.append(inp,b);s.append(h,ul,fm);const r={s,h,f,ul,fm};secs.set(id,r);return r}
+function makeRow(id){
+  const li=el('li'),b=el('button','tick'),bx=el('span','box'),w=el('span'),t=el('span','t'),m=el('span','m'),e=el('button','more','•••');
+  bx.innerHTML=TICK;b.setAttribute('role','checkbox');w.append(t,m);b.append(bx,w);
+  b.onclick=()=>{const i=items.get(id);if(!i)return;const done=!i.done;write('items/'+id,'update',{done,by:done?me:'',at:done?Date.now():0})};
+  e.setAttribute('aria-label','Edit item');e.onclick=()=>openSheet('i',id);li.append(b,e);const r={li,b,t,m};rows.set(id,r);return r}
+function place(parent,kids){kids.forEach((k,n)=>{if(parent.children[n]!==k)parent.insertBefore(k,parent.children[n]||null)});while(parent.children.length>kids.length)parent.lastElementChild.remove()}
+const byId=(a,b)=>a.id<b.id?-1:1;
+function draw(){
+  const all=[...items.values()].sort(byId),gs=[...groups.values()].sort(byId),find=$('q').value.trim().toLowerCase();
+  for(const k of['todo','pack']){const ids=new Set(gs.filter(g=>g.list===k).map(g=>g.id)),l=all.filter(i=>ids.has(i.g)),d=l.filter(i=>i.done).length;
+    const b=$('tab-'+k);b.setAttribute('aria-selected',tab===k);b.querySelector('span').textContent=d+'/'+l.length;if(k===tab)$('fill').style.width=(l.length?100*d/l.length:0)+'%'}
+  const filt=!!(find||leftOnly||whose),show=[];
+  for(const g of gs){if(g.list!==tab)continue;const s=secs.get(g.id)||makeSec(g.id),mine=all.filter(i=>i.g===g.id),d=mine.filter(i=>i.done).length;
+    const vis=mine.filter(i=>(!leftOnly||!i.done)&&(!whose||i.who===whose)&&(!find||(i.t+' '+(i.note||'')).toLowerCase().includes(find)));
+    if(filt&&!vis.length)continue;show.push(s.s);
+    const shut=folded.has(g.id)&&!find;s.f.children[0].textContent=g.name;s.f.children[1].textContent=d+'/'+mine.length;s.f.setAttribute('aria-expanded',!shut);
+    s.h.classList.toggle('full',mine.length>0&&d===mine.length);s.ul.hidden=s.fm.hidden=shut;
+    place(s.ul,vis.map(i=>{const r=rows.get(i.id)||makeRow(i.id);r.b.setAttribute('aria-checked',!!i.done);r.t.textContent=i.t;
+      const bits=[],due=day(i.due);
+      if(i.done&&i.by)bits.push(el('span','','Ticked by '+i.by));
+      if(!i.done&&i.who)bits.push(el('b','',i.who));
+      if(!i.done&&due)bits.push(el('span',due<today()?'late':'',(due<today()?'Overdue, ':'Due ')+due.toLocaleDateString([],{month:'short',day:'numeric'})));
+      if(!i.done&&i.sug)bits.push(el('span','','Suggested'));
+      if(!i.done&&i.note)bits.push(el('span','',i.note));
+      r.m.replaceChildren(...bits.flatMap((x,n)=>n?[' · ',x]:[x]));r.m.hidden=!bits.length;return r.li}))}
+  place($('lists'),show);
+  if(ready.g&&ready.i&&!busy&&!$('msg').className)say(!gs.length?'Nothing here yet. Add a category below to start.':show.length?'':'Nothing matches.');
+  const names=people();
+  for(const[id,first]of[['whose','Everyone'],['me',null]]){const s=$(id),want=[...(first?['']:[]),...names].join('|');if(s.dataset.k!==want){s.dataset.k=want;
+    s.replaceChildren(...(first?[new Option(first,'')]:[]),...names.map(n=>new Option(n,n)))}}
+  const mine=keep.get('me');me=names.includes(mine)?mine:names.includes(picked)?picked:owner?names[0]:names[1]||names[0];
+  $('me').value=me;$('whose').value=whose;
+  if(document.activeElement!==$('leave'))$('leave').value=trip.leave||'';
+  const lv=day(trip.leave),n=lv&&Math.round((lv-today())/864e5);$('days').textContent=!lv?'':n>1?n+' days to go':n===1?'Tomorrow':n===0?'Today':'Under way'}
+
+let cur=null;
+function openSheet(kind,id){const d=(kind==='i'?items:groups).get(id);if(!d)return;cur={kind,id};
+  $('sh').textContent=kind==='i'?'Edit item':'Edit category';$('s-t').value=kind==='i'?d.t:d.name;$('s-item').hidden=kind!=='i';$('s-del').textContent='Delete';
+  if(kind==='i'){$('s-g').replaceChildren(...['todo','pack'].map(k=>{const o=el('optgroup');o.label=k==='todo'?'Before we go':'Pack';o.append(...[...groups.values()].sort(byId).filter(g=>g.list===k).map(g=>new Option(g.name,g.id)));return o}));
+    $('s-who').replaceChildren(new Option('Anyone',''),...people().map(n=>new Option(n,n)));$('s-g').value=d.g;$('s-who').value=d.who||'';$('s-due').value=d.due||'';$('s-note').value=d.note||''}
+  $('sheet').showModal()}
+$('s-cancel').onclick=()=>$('sheet').close();
+$('sf').onsubmit=()=>{const t=$('s-t').value.trim();if(!cur||!t)return;
+  if(cur.kind==='g')write('groups/'+cur.id,'update',{name:t});
+  else write('items/'+cur.id,'update',{t,g:$('s-g').value,who:$('s-who').value,due:$('s-due').value,note:$('s-note').value.trim(),sug:false})};
+$('s-del').onclick=()=>{const{kind,id}=cur;
+  if(kind==='i'){const i=items.get(id);$('sheet').close();if(i)removeItems([i],'Deleted '+i.t);return}
+  const g=groups.get(id),l=[...items.values()].filter(i=>i.g===id);
+  if(l.length&&$('s-del').textContent==='Delete'){$('s-del').textContent='Tap again to delete it and '+l.length+(l.length>1?' items':' item');return}
+  $('sheet').close();if(!g)return;many([['groups/'+id,'delete'],...l.map(i=>['items/'+i.id,'delete'])]);
+  toast('Deleted '+g.name,()=>many([['groups/'+id,'set',bare(g)],...l.map(i=>['items/'+i.id,'set',bare(i)])]))};
+
+function twice(b,count,label,act){const base=b.textContent;let t;b.onclick=()=>{const n=count();if(b.dataset.arm){delete b.dataset.arm;clearTimeout(t);b.textContent=base;if(n)act();return}
+  if(!n){say('Nothing to change on this tab.');return}b.dataset.arm=1;b.textContent=label(n);t=setTimeout(()=>{delete b.dataset.arm;b.textContent=base},5000)}}
+const here=f=>[...items.values()].filter(i=>groups.get(i.g)?.list===tab&&f(i));
+twice($('uncheck'),()=>here(i=>i.done).length,n=>'Tap again to untick '+n,()=>{const l=here(i=>i.done);many(l.map(i=>['items/'+i.id,'update',{done:false,by:'',at:0}]));
+  toast('Unticked '+l.length,()=>many(l.map(i=>['items/'+i.id,'update',{done:true,by:i.by||'',at:i.at||0}])))});
+twice($('dropsug'),()=>here(i=>i.sug&&!i.done).length,n=>'Tap again to remove '+n,()=>{const l=here(i=>i.sug&&!i.done);removeItems(l,'Removed '+l.length+' suggestions')});
+$('newgroup').onsubmit=e=>{e.preventDefault();const name=$('gname').value.trim();if(!name)return;$('gname').value='';write('groups/'+nid(),'set',{list:tab,name})};
+for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{tab=b.dataset.tab;keep.set('tab',tab);$('msg').className='';draw()};
+$('q').oninput=draw;$('left').onclick=()=>{leftOnly=!leftOnly;$('left').setAttribute('aria-pressed',leftOnly);draw()};
+$('whose').onchange=()=>{whose=$('whose').value;draw()};$('me').onchange=()=>{picked=me=$('me').value;keep.set('me',me)};
+let lt;$('leave').onchange=()=>{clearTimeout(lt);lt=setTimeout(()=>{const leave=$('leave').value;if(leave!==(trip.leave||''))write('trip/main','set',{...trip,leave})},700)};
+
+const gate=()=>{$('gate').hidden=false;if(LIVE.startsWith('https://'))$('live').href=LIVE};
+(async()=>{
+  if(!window.claude?.use)return gate();
+  $('app').hidden=$('lead').hidden=false;draw();
+  const slow=setTimeout(()=>say('Still trying to reach the list. Check your signal.',true),10000);
+  const[d,u]=await Promise.all([claude.use('db'),claude.use('user')]);db=d;
+  if(!db){clearTimeout(slow);say('The list can’t load here. Sign in to Claude with the account that was invited, then reopen the link.',true);return}
+  if(u){owner=await u.isOwner();readonly=(await u.can('data.write'))===false}
+  const fail=()=>{clearTimeout(slow);say('Lost the connection to the list. Reload the page to reconnect.',true)};
+  const live=s=>{if(!s.metadata.fromCache&&ready.g&&ready.i){clearTimeout(slow);if($('msg').className||/^Opening/.test($('msg').textContent))say(readonly?'You can look but not change this list. Ask the list’s owner to make you an Editor under Share.':'',readonly)}};
+  const sub=(name,map,k)=>db.collection(name).onSnapshot(s=>{map.clear();for(const x of s.docs)map.set(x.id,{...x.data(),id:x.id});if(!s.metadata.fromCache)ready[k]=true;live(s);draw()},fail);
+  sub('groups',groups,'g');sub('items',items,'i');
+  db.doc('trip/main').onSnapshot(s=>{trip=s.exists?{...s.data()}:{};draw()},fail);
+})();
+}
+</script>
+</body></html>
