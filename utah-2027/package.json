@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "scripts": {"build": "esbuild src/store.js --bundle --minify --format=iife --target=safari15 --outfile=store.js && ./build.sh"},
+  "devDependencies": {"esbuild": "0.25.0", "firebase": "13.5.1"}
+}

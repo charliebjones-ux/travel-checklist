@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Real addresses go in the Firebase console only. This repo is public.
+    function ours() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in ['first@example.com', 'second@example.com'];
+    }
+    match /trip/{id}   { allow read, write: if ours(); }
+    match /groups/{id} { allow read, write: if ours(); }
+    match /items/{id}  { allow read, write: if ours(); }
+  }
+}

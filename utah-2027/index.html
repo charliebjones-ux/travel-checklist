@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><style>body{margin:0}[hidden]{display:none!important}</style></head><body><script src="store.js"></script>
 <title>Grampy Utah 2027</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="Shared trip checklist for a January 2027 Utah desert trip in a truck camper. One tab holds the to-do list before departure, the other a packing list by category. People tick items, add items and categories, assign a person or due date, and see each other's changes live. Map-paper look with a red rock header.">
@@ -69,6 +69,7 @@ li{display:flex;border-bottom:1px solid var(--line)}
 #toast{position:fixed;left:50%;translate:-50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);border-radius:10px;padding:4px 8px 4px 16px;display:flex;gap:8px;align-items:center;z-index:9;max-width:calc(100vw - 32px)}
 #toast button{font-weight:800;padding:0 12px}
 .gate{padding-block:40px 60px;max-width:560px}
+.pick{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;position:relative;margin-bottom:22px}.pick input{position:absolute;inset:0;opacity:0;width:100%}
 .gate a{display:inline-flex;align-items:center;min-height:48px;text-decoration:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -106,11 +107,14 @@ li{display:flex;border-bottom:1px solid var(--line)}
 <div class="tools"><input type="search" id="q" placeholder="Search" aria-label="Search items"><button id="left" aria-pressed="false">Left only</button><select id="whose" aria-label="Whose items"></select></div>
 </div></div>
 <div class="in"><div id="msg" role="status">Opening the list…</div><div id="lists"></div>
+<div id="empty" hidden><p>This list is empty. Choose the starter file to fill it, or add a category below.</p><label class="plain pick">Choose starter file<input type="file" id="seed" accept=".json,application/json"></label></div>
 <form class="add" id="newgroup" style="margin-bottom:22px"><input id="gname" placeholder="New category" aria-label="New category name" autocomplete="off"><button>Add category</button></form>
-<div class="end"><button id="uncheck">Untick this tab</button><button id="dropsug">Remove unticked suggestions</button></div></div>
+<div class="end"><button id="uncheck">Untick this tab</button><button id="dropsug">Remove unticked suggestions</button><button id="out" hidden>Sign out</button></div></div>
 </main>
 
 <div class="in gate" id="gate" hidden><p>This is the source page. The working list, with everyone's ticks and additions, lives here:</p><p><a class="solid" id="live" href="#">Open the live list</a></p><p>You need to be invited to it, and signed in to Claude.</p></div>
+
+<div class="in gate" id="signin" hidden><p id="smsg">This list is private. Sign in with the Google account that was given access.</p><p><button class="solid" id="gbtn">Sign in with Google</button></p></div>
 
 <dialog class="sheet" id="sheet"><form method="dialog" id="sf"><h2 id="sh"></h2><label>Name<input id="s-t" autocomplete="off"></label>
 <div id="s-item"><label>Category<select id="s-g"></select></label><div class="two"><label>Who<select id="s-who"></select></label><label>Due<input type="date" id="s-due"></label></div><label>Note<textarea id="s-note" rows="3"></textarea></label></div>
@@ -119,12 +123,12 @@ li{display:flex;border-bottom:1px solid var(--line)}
 
 <script>
 {
-const LIVE='https://claude.ai/artifact/Q7vEvFx2Qa6DDdB9PfWdpo';
+const LIVE='https://claude.ai/artifact/Q7vEvFx2Qa6DDdB9PfWdpo',S=window.claude?.use?null:window.tripStore||null;
 const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const keep={get(k){try{return localStorage.getItem('gu27-'+k)}catch{return null}},set(k,v){try{localStorage.setItem('gu27-'+k,v)}catch{}}};
 let db=null,groups=new Map,items=new Map,trip={},ready={g:false,i:false},readonly=false,owner=false;
-let tab=keep.get('tab')==='pack'?'pack':'todo',leftOnly=false,whose='',me='',picked='';
+let tab=keep.get('tab')==='pack'?'pack':'todo',leftOnly=false,whose='',me='',picked='',hint='';
 const folded=new Set((keep.get('fold')||'').split(',').filter(Boolean));
 const people=()=>Array.isArray(trip.people)&&trip.people.length?trip.people.map(String):['Me','Partner'];
 const today=()=>{const d=new Date;return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
@@ -135,6 +139,7 @@ const say=(t,bad)=>{$('msg').textContent=t;$('msg').className=bad?'bad':''};
 /* One write at a time per document; edits made while one is in flight are merged into the next. */
 const q=new Map;let busy=0;
 function write(path,op,data){
+  if(S){touched=true;S.write(path,op,data).catch(e=>{refused=e.code==='not-found'?'Someone deleted that item while you were changing it.':'That change was refused. Sign out and back in with the right account.';status()});return Promise.resolve(true)}
   if(readonly){say('You can look but not change this list. Ask the list’s owner to make you an Editor under Share.',true);return Promise.resolve(false)}
   const last=q.get(path)||Promise.resolve();busy++;say('Saving…');
   const run=last.then(async()=>{for(let n=0;;n++)try{const r=db.doc(path);await(op==='delete'?r.delete():r[op](data));return true}catch(e){
@@ -186,11 +191,11 @@ function draw(){
       if(!i.done&&i.note)bits.push(el('span','',i.note));
       r.m.replaceChildren(...bits.flatMap((x,n)=>n?[' · ',x]:[x]));r.m.hidden=!bits.length;return r.li}))}
   place($('lists'),show);
-  if(ready.g&&ready.i&&!busy&&!$('msg').className)say(!gs.length?'Nothing here yet. Add a category below to start.':show.length?'':'Nothing matches.');
+  if(!S&&ready.g&&ready.i&&!busy&&!$('msg').className)say(!gs.length?'Nothing here yet. Add a category below to start.':show.length?'':'Nothing matches.');
   const names=people();
   for(const[id,first]of[['whose','Everyone'],['me',null]]){const s=$(id),want=[...(first?['']:[]),...names].join('|');if(s.dataset.k!==want){s.dataset.k=want;
     s.replaceChildren(...(first?[new Option(first,'')]:[]),...names.map(n=>new Option(n,n)))}}
-  const mine=keep.get('me');me=names.includes(mine)?mine:names.includes(picked)?picked:owner?names[0]:names[1]||names[0];
+  const mine=keep.get('me');me=names.includes(mine)?mine:names.includes(picked)?picked:hint?names.find(n=>hint.startsWith(n.toLowerCase()))||names[0]:owner?names[0]:names[1]||names[0];
   $('me').value=me;$('whose').value=whose;
   if(document.activeElement!==$('leave'))$('leave').value=trip.leave||'';
   const lv=day(trip.leave),n=lv&&Math.round((lv-today())/864e5);$('days').textContent=!lv?'':n>1?n+' days to go':n===1?'Tomorrow':n===0?'Today':'Under way'}
@@ -225,8 +230,42 @@ $('whose').onchange=()=>{whose=$('whose').value;draw()};$('me').onchange=()=>{pi
 let lt;$('leave').onchange=()=>{clearTimeout(lt);lt=setTimeout(()=>{const leave=$('leave').value;if(leave!==(trip.leave||''))write('trip/main','set',{...trip,leave})},700)};
 
 const gate=()=>{$('gate').hidden=false;if(LIVE.startsWith('https://'))$('live').href=LIVE};
+/* GitHub page: Firebase holds the list. Edits apply on this device at once and sync when there is signal. */
+let touched=false,refused='',meta={},since=0,email='';
+function status(){
+  const m=Object.values(meta);if(m.length<3)return;
+  const wait=m.some(x=>x.hasPendingWrites),old=m.some(x=>x.fromCache);
+  if(wait||old)since=since||Date.now();else since=0;
+  const slow=!navigator.onLine||since&&Date.now()-since>6000;
+  if(refused)say(refused,true);
+  else if(slow&&wait)say('No signal. Your changes are saved on this device and will sync later.');
+  else if(slow&&old)say(groups.size?'No signal. Showing the last copy. You can keep ticking and it will sync later.':'Can’t reach the list. Check your signal.',!groups.size);
+  else if(wait)say('Saving…');
+  else if(!old)say(touched?'Saved. You both see this.':'');
+  $('empty').hidden=old||wait||groups.size>0||items.size>0;
+  if(wait||old)setTimeout(status,2000)}
+function connect(){
+  $('signin').hidden=true;$('app').hidden=$('lead').hidden=$('out').hidden=false;draw();
+  const fail=e=>{$('app').hidden=$('lead').hidden=true;$('signin').hidden=false;
+    $('smsg').textContent=e.code==='permission-denied'?email+' doesn’t have access to this list. Try another account.':'Lost the connection to the list. Reload the page.'};
+  const see=(name,fn)=>S.watch(name,(docs,m)=>{fn(docs);meta[name]=m;if(!m.fromCache)ready[name[0]]=true;draw();status()},fail);
+  see('groups',d=>groups=new Map(d.map(x=>[x.id,x])));see('items',d=>items=new Map(d.map(x=>[x.id,x])));
+  see('trip',d=>{const t=d.find(x=>x.id==='main');trip=t?bare(t):{}})}
+function cloud(){
+  addEventListener('online',status);addEventListener('offline',status);
+  let on=false;
+  const enter=u=>{if(!u){if(!on)$('signin').hidden=false;return}if(on)return;on=true;email=u.email||'This account';hint=(u.displayName||'').toLowerCase();connect()};
+  S.onUser(enter);
+  $('gbtn').onclick=()=>{on=false;S.signIn().then(r=>enter(r.user)).catch(e=>{if(!/closed-by-user|cancelled/.test(e.code))$('smsg').textContent=
+    e.code==='auth/popup-blocked'?'Your browser blocked the sign-in window. Allow pop-ups for this page, then try again.':
+    e.code==='auth/unauthorized-domain'?'This web address isn’t on Firebase’s list of authorized domains yet.':
+    e.code==='auth/network-request-failed'?'No signal. You need a connection to sign in the first time.':'Sign-in didn’t work ('+e.code+'). Try again.'})};
+  $('out').onclick=()=>{if(Object.values(meta).some(x=>x.hasPendingWrites)){say('Some changes haven’t synced yet. Get a signal before signing out.',true);return}S.signOut()};
+  $('seed').onchange=async()=>{const f=$('seed').files[0];if(!f)return;try{const l=JSON.parse(await f.text());if(!l.trip?.main||!l.groups||!l.items)throw 0;touched=true;$('empty').hidden=true;await S.load(l)}
+    catch(e){say(e?.code?'The file couldn’t be saved to the list ('+e.code+').':'That isn’t the starter file.',true);$('empty').hidden=false;$('seed').value=''}};
+  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
 (async()=>{
-  if(!window.claude?.use)return gate();
+  if(S)return cloud();if(!window.claude?.use)return gate();
   $('app').hidden=$('lead').hidden=false;draw();
   const slow=setTimeout(()=>say('Still trying to reach the list. Check your signal.',true),10000);
   const[d,u]=await Promise.all([claude.use('db'),claude.use('user')]);db=d;
